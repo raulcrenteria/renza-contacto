@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
-<title>renza. free — Panorama del negocio v0.8</title>
+<title>renza. free — Panorama del negocio v0.9</title>
 <style>
 :root{
   color-scheme:light;
@@ -352,13 +352,10 @@ html[data-theme="dark"] .info-callout{
 .info-section p{margin:0;color:var(--muted);font-size:.86rem}
 
 /* Product UX v0.3: entender el negocio antes que la terminologia contable */
-.profile-context{margin:8px 0 0;color:var(--primary);font-size:.78rem;font-weight:650}
 .business-overview{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:20px;
   align-items:stretch;margin-bottom:20px
 }
-.business-overview.is-trend-first{grid-template-columns:repeat(2,minmax(0,1fr))}
-.business-overview.is-trend-first .trend-card{order:-1}
 .cash-summary{display:flex;flex-direction:column;min-width:0;max-width:100%;min-height:0;padding:24px;align-self:start;box-sizing:border-box;container-name:cash-summary;container-type:inline-size}
 .business-widget-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
 .cash-summary .business-widget-head{margin-bottom:16px}
@@ -405,22 +402,6 @@ html[data-theme="dark"] .info-callout{
 .trend-month.is-current .trend-bar.is-negative{box-shadow:0 0 0 3px color-mix(in srgb,var(--negative) 15%,transparent)}
 .trend-label{color:var(--muted);font-size:.68rem;font-weight:700}.trend-month.is-current .trend-label{color:var(--text)}
 .trend-sr-value{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.onboarding-dialog{width:min(620px,calc(100% - 32px));padding:0;overflow:hidden;background:var(--surface);border-color:var(--line)}
-.onboarding-dialog::backdrop{background:rgba(0,0,0,.52);backdrop-filter:blur(5px)}
-.onboarding-shell{padding:28px}
-.onboarding-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.onboarding-brand{font-family:var(--font);font-size:1.15rem;font-weight:750;letter-spacing:-.05em}
-.onboarding-step{margin:0;color:var(--muted);font-size:.74rem;font-weight:700}
-.onboarding-progress{height:4px;margin:18px 0 28px;overflow:hidden;border-radius:99px;background:var(--surface-2)}
-.onboarding-progress span{display:block;width:20%;height:100%;border-radius:inherit;background:var(--primary);transition:width .22s ease}
-.onboarding-question{max-width:510px;font-family:var(--font);font-size:clamp(1.65rem,4vw,2.25rem);font-weight:650;line-height:1.15}
-.onboarding-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
-.onboarding-option{min-height:58px;padding:13px 15px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface-3);color:var(--text);font-weight:650;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background-color .16s ease}
-.onboarding-option:hover{transform:translateY(-1px);border-color:var(--primary);background:var(--primary-soft)}
-.onboarding-option[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
-.onboarding-actions{min-height:44px;margin-top:18px;display:flex;align-items:center;justify-content:flex-start}
-.onboarding-back{min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
-.onboarding-back:hover{color:var(--primary)}
 .entry-pending .sidebar,.entry-pending .main,.entry-pending .bottom-nav{visibility:hidden}
 .welcome-screen{
   grid-column:1/-1;grid-row:2;min-width:0;min-height:calc(100vh - 70px);padding:clamp(24px,6vw,72px);
@@ -436,12 +417,11 @@ html[data-theme="dark"] .info-callout{
 .welcome-card h1{max-width:650px;font-size:clamp(2.25rem,5.5vw,4.65rem);line-height:1.02}
 .welcome-copy{max-width:560px;margin:22px 0 0;color:var(--text);font-size:clamp(1rem,2vw,1.2rem);line-height:1.55}
 .welcome-microcopy{max-width:490px;margin:18px 0 28px;color:var(--muted);font-size:.86rem}
-.welcome-cta{min-height:50px;padding:12px 22px}
 .is-welcome .app-header{grid-template-columns:minmax(0,1fr) auto}
 .is-welcome .product-name,.is-welcome .period-chip,.is-welcome .demo-user{display:none}
 @keyframes welcome-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media (max-width:1100px){
-  .business-overview,.business-overview.is-trend-first{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .business-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container route (max-width:620px){
   .route-grid{grid-template-columns:1fr}.route-card{min-height:170px}
@@ -460,9 +440,7 @@ html[data-theme="dark"] .info-callout{
   .sidebar{display:none!important}
   .main{padding:16px 14px 24px}
   .page-head{gap:10px;margin-bottom:16px}.page-head .eyebrow{display:none}.subtitle{font-size:.78rem;line-height:1.4}
-  h1{font-size:clamp(1.58rem,8vw,1.9rem);line-height:1.02}.scope-note{margin-top:6px;font-size:.7rem;line-height:1.35}
-  .profile-context{font-size:.72rem}.business-overview,.business-overview.is-trend-first{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
-  .business-overview.is-trend-first .trend-card{order:-1}
+  h1{font-size:clamp(1.58rem,8vw,1.9rem);line-height:1.02}.scope-note{margin-top:6px;font-size:.7rem;line-height:1.35}.business-overview{grid-template-columns:1fr;gap:12px;margin-bottom:12px}
   .cash-summary{padding:18px}.business-widget-head{margin-bottom:16px}.business-widget-head h2{font-size:.98rem}
   .cash-summary-body{grid-template-columns:minmax(0,1fr) 112px;gap:14px}.income-value{font-size:2.15rem}
   .summary-ring{width:112px}.summary-ring::before{inset:20%}.summary-ring-center strong{font-size:.78rem}.summary-ring-center span{font-size:.52rem}
@@ -516,14 +494,10 @@ html[data-theme="dark"] .info-callout{
   .bottom-nav.is-collapsed svg{display:block;width:19px;height:19px;flex:none;stroke-linecap:round;stroke-linejoin:round}
   .bottom-nav:focus-within{transform:translate3d(-50%,0,0) scale(1);opacity:1}
   .bottom-nav.is-collapsed:focus-within{width:min(calc(100% - 28px),520px);grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-  .onboarding-dialog{width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
-  .onboarding-shell{padding:20px}.onboarding-progress{margin:14px 0 22px}.onboarding-question{font-size:1.65rem}
-  .onboarding-options{grid-template-columns:1fr;gap:8px;margin-top:20px}.onboarding-option{min-height:52px;padding:11px 14px}
   body.is-welcome{padding-bottom:0}
   .welcome-screen{min-height:calc(100dvh - 52px);padding:18px 14px}
   .welcome-card{padding:30px 22px;border-radius:14px}.welcome-tagline{margin-bottom:22px}
   .welcome-card h1{font-size:clamp(2rem,10.5vw,2.7rem)}.welcome-copy{margin-top:18px;font-size:.98rem}.welcome-microcopy{margin:15px 0 24px;font-size:.78rem}
-  .welcome-cta{width:100%;min-height:50px}
 }
 @media (prefers-reduced-motion:reduce){.welcome-card{animation:none}}
 @container cash-summary (max-width:520px){
@@ -688,10 +662,7 @@ body.is-demo .panel{border-style:dashed}
 }
 
 /* Navegación v0.8 · MM-D (Inicio · Movimientos · Análisis · Mi negocio) */
-body[data-current-view="inicio"] [data-view]:not([data-view~="inicio"]),
-body[data-current-view="movimientos"] [data-view]:not([data-view~="movimientos"]),
-body[data-current-view="analisis"] [data-view]:not([data-view~="analisis"]),
-body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){display:none!important}
+body[data-current-view="inicio"] [data-view]:not([data-view~="inicio"]),body[data-current-view="movimientos"] [data-view]:not([data-view~="movimientos"]),body[data-current-view="analisis"] [data-view]:not([data-view~="analisis"]),body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){display:none!important}
 [tabindex="-1"]:focus{outline:none}
 .header-register{min-height:38px;padding:8px 14px;border-color:transparent;background:var(--header-text);color:var(--header)}
 .is-welcome .header-register{display:none}
@@ -767,13 +738,26 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
   .tax-card-actions .button{width:100%}
   .danger-zone .button{flex:1 1 auto}
 }
+/* Bienvenida v0.9 · MM-E (una pregunta, un toque) */
+.welcome-question{margin:30px 0 12px;font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.welcome-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.welcome-option{
+  min-height:64px;padding:12px 14px;display:grid;align-content:start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--text);cursor:pointer;transition:transform .16s ease,border-color .16s ease
+}
+.welcome-option:hover{border-color:var(--text);transform:translateY(-1px)}
+.welcome-option:active{transform:scale(.98)}
+.welcome-option-label{font-size:.98rem;font-weight:700}
+.welcome-option-hint{color:var(--muted);font-size:.78rem}
+.welcome-microcopy{margin:14px 0 0}
+@media (max-width:640px){.welcome-question{margin-top:22px}.welcome-option{min-height:58px}}
 </style>
 </head>
 <body class="entry-pending">
 <div class="app-shell">
   <header class="app-header">
     <a class="brand" href="#inicio" aria-label="renza. inicio">renza<span class="wordmark-dot">.</span></a>
-    <div class="product-name">Panorama del negocio <span class="version">v0.8</span></div>
+    <div class="product-name">Panorama del negocio <span class="version">v0.9</span></div>
     <div class="header-meta">
       <div class="period-chip"><span>Periodo</span><strong id="headerPeriod">Agosto 2026</strong></div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar tema oscuro"><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.49A9 9 0 1 1 11.51 3a6 6 0 0 0 9.48 9.49Z"/></svg><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
@@ -787,8 +771,9 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
       <p class="welcome-brand">renza.</p><p class="welcome-tagline">Claridad financiera. Cero complejidad.</p>
       <h1 id="welcomeTitle">Entiende y controla mejor tu negocio.</h1>
       <p class="welcome-copy">Ve cuánto entra, cuánto sale, cuánto te queda y cómo vas mes a mes.</p>
-      <p class="welcome-microcopy">Personalizamos tu experiencia con 5 preguntas rápidas — menos de 1 minuto.</p>
-      <button class="button welcome-cta" id="startOnboarding" type="button">Personalizar mi Renza</button>
+      <h2 class="welcome-question" id="welcomeQuestion">Para empezar, ¿qué describe mejor tu negocio?</h2>
+      <div class="welcome-options" id="welcomeOptions" role="group" aria-labelledby="welcomeQuestion"><button class="welcome-option" type="button" data-value="products"><span class="welcome-option-label">Productos</span><span class="welcome-option-hint">Vendo cosas</span></button><button class="welcome-option" type="button" data-value="services"><span class="welcome-option-label">Servicios</span><span class="welcome-option-hint">Vendo mi trabajo</span></button><button class="welcome-option" type="button" data-value="both"><span class="welcome-option-label">Ambos</span><span class="welcome-option-hint">Productos y servicios</span></button><button class="welcome-option" type="button" data-value="other"><span class="welcome-option-label">Otro</span><span class="welcome-option-hint">Algo distinto</span></button></div>
+      <p class="welcome-microcopy">Puedes cambiarlo después en Mi negocio.</p>
     </div>
   </section>
 
@@ -809,7 +794,7 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
         <div class="demo-actions"><button class="button" type="button" id="demoToReal">Quiero verlo con mis números</button><button class="link-button" type="button" id="demoReset">Reiniciar</button><button class="link-button" type="button" id="demoExit">Salir del ejemplo</button></div>
       </div>
       <div class="page-head" data-view="inicio">
-        <div><p class="eyebrow" id="pageEyebrow">Renza Free · Este mes</p><h1 id="dashboardTitle" tabindex="-1">Panorama de tu negocio</h1><p class="subtitle">Lo que entró y salió del dinero de tu negocio en <strong id="periodName">este mes</strong>.</p><p class="profile-context" id="profileContext" hidden></p><p class="scope-note">Solo cuenta lo que registras aquí. No es tu saldo en el banco ni tu ganancia.</p></div>
+        <div><p class="eyebrow" id="pageEyebrow">Renza Free · Este mes</p><h1 id="dashboardTitle" tabindex="-1">Panorama de tu negocio</h1><p class="subtitle">Lo que entró y salió del dinero de tu negocio en <strong id="periodName">este mes</strong>.</p><p class="scope-note">Solo cuenta lo que registras aquí. No es tu saldo en el banco ni tu ganancia.</p></div>
       </div>
 
       <section class="business-overview" id="businessOverview" data-view="inicio" aria-label="Resumen de tu negocio">
@@ -907,16 +892,6 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button class="toast-action" type="button" id="toastUndo">Deshacer</button></div>
 
-<dialog class="onboarding-dialog" id="onboardingDialog" aria-labelledby="onboardingQuestion">
-  <section class="onboarding-shell">
-    <div class="onboarding-top"><span class="onboarding-brand">renza.</span><p class="onboarding-step" id="onboardingStep">1 de 5</p></div>
-    <div class="onboarding-progress" aria-hidden="true"><span id="onboardingProgress"></span></div>
-    <h2 class="onboarding-question" id="onboardingQuestion">¿Qué describe mejor tu negocio?</h2>
-    <div class="onboarding-options" id="onboardingOptions" role="group" aria-labelledby="onboardingQuestion"></div>
-    <div class="onboarding-actions"><button class="onboarding-back" id="onboardingBack" type="button" hidden>← Atrás</button></div>
-  </section>
-</dialog>
-
 <dialog class="register-dialog" id="registerDialog" aria-labelledby="registerTitle">
   <section class="register-step" id="stepType">
     <div class="sheet-head"><h2 id="registerTitle">¿Qué pasó hoy?</h2><button class="icon-button" type="button" data-close-register aria-label="Cerrar">×</button></div>
@@ -954,13 +929,10 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
   var $=function(id){return document.getElementById(id)};
 
   /* ===== Perfil y onboarding ===== */
-  var userProfile={business_type:null,control_level:null,primary_goal:null,money_separated:null,revenue_band:null};
+  var userProfile={business_type:null};
+  // Spec J-001 / DR-001: el único dato que se pide al entrar es el tipo de negocio.
   var onboardingQuestions=[
-    {key:'business_type',question:'¿Qué describe mejor tu negocio?',options:[['Productos','products'],['Servicios','services'],['Ambos','both'],['Otro','other']]},
-    {key:'control_level',question:'¿Cómo llevas hoy las cuentas de tu negocio?',options:[['Mental / notas','notes'],['Excel','excel'],['Contador','accountant'],['Software','software'],['Realmente no las llevo','none']]},
-    {key:'primary_goal',question:'¿Qué te gustaría entender mejor?',options:[['Cuánto gano','profit'],['Dónde se va el dinero','money_destination'],['Cómo voy mes a mes','monthly_progress'],['Cuánto puedo gastar','spending_capacity'],['Impuestos','taxes']]},
-    {key:'money_separated',question:'¿Separas el dinero del negocio del personal?',options:[['Sí','yes'],['Parcialmente','partially'],['No','no']]},
-    {key:'revenue_band',question:'Aproximadamente, ¿cuánto vende tu negocio al mes?',options:[['Menos de $25 mil','under_25k'],['$25 mil – $50 mil','25k_50k'],['$50 mil – $100 mil','50k_100k'],['$100 mil – $250 mil','100k_250k'],['Más de $250 mil','over_250k'],['Prefiero no decirlo todavía','prefer_not_to_say']]}
+    {key:'business_type',options:[['products','Productos','Vendo cosas'],['services','Servicios','Vendo mi trabajo'],['both','Ambos','Productos y servicios'],['other','Otro','Algo distinto']]}
   ];
   var onboardingStorageKey='renza_free_onboarding_v1';
   function initialOnboardingState(){return {onboarding_started:false,onboarding_step:0,onboarding_answers:{},onboarding_completed:false}}
@@ -983,7 +955,6 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
     }catch(error){return safe}
   }
   var onboardingState=readOnboardingState();
-  var widgetPriorityByGoal={monthly_progress:'trend-first'};
 
   /* ===== Fechas y dinero (importes en centavos enteros) ===== */
   var MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -1350,15 +1321,13 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
   applyTheme();
 
   /* ===== Onboarding ===== */
-  var onboardingDialog=$('onboardingDialog');
-  var onboardingIndex=onboardingState.onboarding_step;
   function persistOnboardingState(){
     try{localStorage.setItem(onboardingStorageKey,JSON.stringify(onboardingState))}catch(error){}
   }
   function hydrateUserProfile(){
     onboardingQuestions.forEach(function(item){
       var stored=onboardingState.onboarding_answers[item.key];
-      var valid=item.options.some(function(option){return option[1]===stored});
+      var valid=item.options.some(function(option){return option[0]===stored});
       userProfile[item.key]=valid?stored:null;
     });
   }
@@ -1370,50 +1339,13 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
     document.body.classList.remove('is-welcome');
     $('welcomeScreen').hidden=true;$('appSidebar').hidden=false;$('panorama').hidden=false;$('bottomNav').hidden=false;
   }
-  function applyProfilePriority(){
-    var priority=widgetPriorityByGoal[userProfile.primary_goal]||'summary-first';
-    $('businessOverview').classList.toggle('is-trend-first',priority==='trend-first');
-    var context=$('profileContext');
-    if(userProfile.primary_goal==='monthly_progress'){
-      context.textContent='Tu panorama, enfocado en cómo va tu negocio mes a mes.';context.hidden=false;
-    }else{context.hidden=true;context.textContent=''}
-  }
-  function renderOnboardingStep(){
-    var item=onboardingQuestions[onboardingIndex];
-    setText('onboardingStep',(onboardingIndex+1)+' de '+onboardingQuestions.length);
-    setText('onboardingQuestion',item.question);
-    $('onboardingProgress').style.width=((onboardingIndex+1)/onboardingQuestions.length*100)+'%';
-    $('onboardingBack').hidden=onboardingIndex===0;
-    var options=$('onboardingOptions');options.replaceChildren();
-    item.options.forEach(function(option){
-      var button=document.createElement('button');button.type='button';button.className='onboarding-option';
-      button.textContent=option[0];button.setAttribute('aria-pressed',String(userProfile[item.key]===option[1]));
-      button.addEventListener('click',function(){
-        onboardingState.onboarding_answers[item.key]=option[1];userProfile[item.key]=option[1];
-        if(onboardingIndex<onboardingQuestions.length-1){
-          onboardingIndex+=1;onboardingState.onboarding_step=onboardingIndex;persistOnboardingState();renderOnboardingStep();
-        }else{
-          onboardingState.onboarding_started=true;onboardingState.onboarding_step=onboardingQuestions.length-1;
-          onboardingState.onboarding_completed=true;persistOnboardingState();hydrateUserProfile();applyProfilePriority();
-          if(typeof onboardingDialog.close==='function'){onboardingDialog.close()}else{onboardingDialog.removeAttribute('open')}
-          showDashboard();window.requestAnimationFrame(function(){$('dashboardTitle').focus()});
-        }
-      });
-      options.appendChild(button);
-    });
-    window.requestAnimationFrame(function(){var selected=options.querySelector('[aria-pressed="true"]');var first=selected||options.querySelector('button');if(onboardingDialog.open&&first){first.focus()}});
-  }
-  function openOnboarding(){
-    renderOnboardingStep();
-    if(typeof onboardingDialog.showModal==='function'){onboardingDialog.showModal()}else{onboardingDialog.setAttribute('open','')}
-    window.requestAnimationFrame(function(){var selected=$('onboardingOptions').querySelector('[aria-pressed="true"]');var first=selected||$('onboardingOptions').querySelector('button');if(first){first.focus()}});
-  }
-  $('startOnboarding').addEventListener('click',function(){
-    onboardingState.onboarding_started=true;onboardingState.onboarding_step=0;onboardingState.onboarding_answers={};onboardingState.onboarding_completed=false;
-    onboardingIndex=0;hydrateUserProfile();persistOnboardingState();showDashboard();openOnboarding();
-  });
-  $('onboardingBack').addEventListener('click',function(){
-    if(onboardingIndex>0){onboardingIndex-=1;onboardingState.onboarding_step=onboardingIndex;persistOnboardingState();renderOnboardingStep()}
+  // Un toque: elegir el tipo de negocio completa la entrada y lleva directo al panorama.
+  $('welcomeOptions').addEventListener('click',function(event){
+    var button=event.target.closest('button[data-value]');if(!button){return}
+    onboardingState={onboarding_started:true,onboarding_step:0,onboarding_answers:{business_type:button.getAttribute('data-value')},onboarding_completed:true};
+    persistOnboardingState();hydrateUserProfile();
+    window.location.hash='#inicio';showDashboard();render();applyView(false);
+    window.requestAnimationFrame(function(){$('dashboardTitle').focus()});
   });
 
   /* ===== Navegación móvil ===== */
@@ -1854,14 +1786,12 @@ body[data-current-view="negocio"] [data-view]:not([data-view~="negocio"]){displa
   });
 
   /* ===== Arranque ===== */
+  hydrateUserProfile();
   render();
-  hydrateUserProfile();applyProfilePriority();
   document.body.classList.remove('entry-pending');
   applyView(false);
   if(onboardingState.onboarding_completed){
     showDashboard();
-  }else if(onboardingState.onboarding_started){
-    showDashboard();window.requestAnimationFrame(openOnboarding);
   }else{
     showWelcome();
   }
